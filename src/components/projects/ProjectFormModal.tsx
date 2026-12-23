@@ -54,8 +54,8 @@ export function ProjectFormModal({
         description: project?.description ?? '',
         teamId: project?.team_id ?? teamId,
         status: project?.status ?? 'active',
-        startDate: project?.start_date ?? '',
-        dueDate: project?.due_date ?? '',
+        startDate: (project?.start_date ?? '').slice(0, 10),
+        dueDate: (project?.due_date ?? '').slice(0, 10),
       })
     }
   }, [open, project, teamId, reset])

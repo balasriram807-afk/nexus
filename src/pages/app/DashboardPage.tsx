@@ -62,7 +62,7 @@ import { TASK_STATUS_META, TASK_STATUSES } from '@/types/database'
 
 export function DashboardPage() {
   const { user, profile } = useAuth()
-  const { activeTeam, activeTeamId, isLoading: teamsLoading } = useWorkspace()
+  const { activeTeam, activeTeamId, isAdminOrOwner, isLoading: teamsLoading } = useWorkspace()
   const navigate = useNavigate()
 
   const projectsQuery = useQuery({
@@ -217,13 +217,15 @@ export function DashboardPage() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            size="sm"
-            leftIcon={<Plus className="h-3.5 w-3.5" />}
-            onClick={() => navigate('/app/projects?new=1')}
-          >
-            New Project
-          </Button>
+          {isAdminOrOwner && (
+            <Button
+              size="sm"
+              leftIcon={<Plus className="h-3.5 w-3.5" />}
+              onClick={() => navigate('/app/projects?new=1')}
+            >
+              New Project
+            </Button>
+          )}
           <Button
             variant="secondary"
             size="sm"
@@ -422,9 +424,11 @@ export function DashboardPage() {
               title="No projects yet"
               description="Create your first project to start organizing tasks and tracking milestones."
               action={
-                <Button size="sm" leftIcon={<Plus className="h-3.5 w-3.5" />} onClick={() => navigate('/app/projects?new=1')}>
-                  Create Project
-                </Button>
+                isAdminOrOwner ? (
+                  <Button size="sm" leftIcon={<Plus className="h-3.5 w-3.5" />} onClick={() => navigate('/app/projects?new=1')}>
+                    Create Project
+                  </Button>
+                ) : undefined
               }
             />
           ) : (

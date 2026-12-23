@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react'
+import { useEffect, useState, type ChangeEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import {
@@ -72,6 +72,25 @@ export function OnboardingPage() {
   const [sentInvites, setSentInvites] = useState<
     Array<{ email: string; role: string; inviteUrl: string; emailSent: boolean }>
   >([])
+
+  // Sync async-loaded profile/workspace values after a page refresh so Step 3 never loses the workspace ID
+  useEffect(() => {
+    if (activeTeam?.id && !createdTeamId) {
+      setCreatedTeamId(activeTeam.id)
+      setCreatedTeamName(activeTeam.name)
+      setWorkspaceName((prev) => prev || activeTeam.name)
+      setWorkspaceDesc((prev) => prev || activeTeam.description || '')
+    }
+  }, [activeTeam, createdTeamId])
+
+  useEffect(() => {
+    if (profile) {
+      setFullName((prev) => prev || profile.full_name || '')
+      setJobTitle((prev) => prev || profile.job_title || '')
+      setBio((prev) => prev || profile.bio || '')
+      setAvatarUrl((prev) => prev || profile.avatar_url || null)
+    }
+  }, [profile])
 
   const handleAvatarChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]

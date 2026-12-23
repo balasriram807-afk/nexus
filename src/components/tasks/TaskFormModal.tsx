@@ -76,7 +76,7 @@ export function TaskFormModal({
         status: task?.status ?? defaultStatus,
         priority: task?.priority ?? 'medium',
         assigneeId: task?.assignee_id ?? '',
-        dueDate: task?.due_date ?? defaultDueDate ?? '',
+        dueDate: (task?.due_date ?? defaultDueDate ?? '').slice(0, 10),
       })
     }
   }, [open, task, defaultProjectId, defaultStatus, defaultDueDate, projects, reset])
