@@ -47,10 +47,13 @@ export function OnboardingPage() {
   const [uploadingAvatar, setUploadingAvatar] = useState(false)
 
   // Step 1: Profile
-  const [fullName, setFullName] = useState(profile?.full_name || user?.user_metadata?.full_name || '')
-  const [jobTitle, setJobTitle] = useState(profile?.job_title || '')
-  const [bio, setBio] = useState(profile?.bio || '')
-  const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || null)
+  const [fullName, setFullName] = useState<string>(
+    profile?.full_name ||
+      (typeof user?.user_metadata?.full_name === 'string' ? user.user_metadata.full_name : '')
+  )
+  const [jobTitle, setJobTitle] = useState<string>(profile?.job_title || '')
+  const [bio, setBio] = useState<string>(profile?.bio || '')
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(profile?.avatar_url || null)
 
   // Step 2: Workspace
   const [workspaceName, setWorkspaceName] = useState(activeTeam?.name || '')
