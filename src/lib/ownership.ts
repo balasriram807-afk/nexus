@@ -1,7 +1,7 @@
 // Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 /** Single source of truth for authorship details shown across the site. */
 export const ownership = {
-  handle: 'balasriram807-afk',
+  handle: 'BALA SRI RAM S',
   profileUrl: 'https://github.com/balasriram807-afk',
   repoUrl: 'https://github.com/balasriram807-afk/nexus',
   siteUrl: 'https://nexus-gold-nu.vercel.app',
