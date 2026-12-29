@@ -11,8 +11,11 @@ export const ownership = {
 /** Hosts allowed to run Nexus without the "not the official site" notice. Add custom domains here. */
 const OFFICIAL_HOSTS = ['nexus-gold-nu.vercel.app', 'localhost', '127.0.0.1']
 
+/** This project's own Vercel preview and branch URLs. */
+const OWN_VERCEL_HOST = /^nexus-([a-z0-9-]+-)?no-name-b1cd\.vercel\.app$/
+
 export function isOfficialHost(hostname: string) {
-  return OFFICIAL_HOSTS.includes(hostname)
+  return OFFICIAL_HOSTS.includes(hostname) || OWN_VERCEL_HOST.test(hostname)
 }
 
 export function logOwnership() {
