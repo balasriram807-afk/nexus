@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { useEffect, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { AlertTriangle, X } from 'lucide-react'

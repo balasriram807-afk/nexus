@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Users, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react'

@@ -315,3 +315,13 @@ npm test
 - Members cannot self-promote to `admin` or `owner`, and cannot view or mutate unrelated workspaces.
 - `team_invitations.token_hash` has column-level `SELECT` revoked from `anon` and `authenticated`; clients read only `team_invitations_safe`.
 - Client-side errors are mapped through `getFriendlyErrorMessage()` so raw SQL errors and secrets are not leaked to end users.
+
+---
+
+## 16. Ownership
+
+© 2026 [balasriram807-afk](https://github.com/balasriram807-afk). All rights reserved.
+
+This is the original Nexus repository. The code may not be copied, redistributed, or submitted as someone else's work without written permission. See [LICENSE](LICENSE).
+
+Original site: <https://nexus-gold-nu.vercel.app>

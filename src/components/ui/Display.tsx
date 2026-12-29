@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { cn, getInitials, avatarColorFromId } from '@/lib/utils'

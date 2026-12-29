@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { useEffect, useState, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { AlertCircle, Database, RefreshCw } from 'lucide-react'

@@ -14,6 +14,8 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       output: {
+        postBanner:
+          '/*! Nexus | (c) 2026 balasriram807-afk. All rights reserved. | https://github.com/balasriram807-afk/nexus */',
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (id.includes('recharts') || id.includes('d3-')) return 'charts'

@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { getSupabaseClient } from '@/lib/supabase'
 import { ALLOWED_UPLOAD_EXTENSIONS, MAX_UPLOAD_BYTES } from '@/lib/utils'
 import type { AppNotification, ProjectDocument } from '@/types/database'

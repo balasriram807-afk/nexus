@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { Database, Keyboard, ShieldCheck, Layers } from 'lucide-react'
 import { Card } from '@/components/ui/Display'
 import { PageTransition } from '@/components/ui/Feedback'

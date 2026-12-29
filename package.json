@@ -2,6 +2,9 @@
   "name": "nexus--website-01-",
   "private": true,
   "version": "0.0.0",
+  "author": "balasriram807-afk (https://github.com/balasriram807-afk)",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "github:balasriram807-afk/nexus",
   "type": "module",
   "scripts": {
     "dev": "vite",

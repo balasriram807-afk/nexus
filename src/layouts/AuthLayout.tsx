@@ -1,8 +1,10 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Sun, Moon, ShieldCheck, Zap, BarChart3 } from 'lucide-react'
 import { NexusLogo } from '@/components/ui/NexusLogo'
+import { ownership } from '@/lib/ownership'
 import { useTheme } from '@/contexts/ThemeContext'
 
 interface AuthLayoutProps {
@@ -68,7 +70,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
         </motion.div>
 
         <p className="relative z-10 text-xs text-nx-muted">
-          Nexus · Built with React, TypeScript & Supabase
+          Nexus · © {ownership.year} {ownership.handle}
         </p>
       </div>
 

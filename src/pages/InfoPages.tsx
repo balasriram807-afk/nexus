@@ -1,6 +1,8 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Mail, ShieldCheck, FileText, Info } from 'lucide-react'
 import { NexusLogo } from '@/components/ui/NexusLogo'
+import { ownership } from '@/lib/ownership'
 import { appConfig } from '@/lib/supabase'
 
 function InfoPageLayout({
@@ -52,6 +54,18 @@ export function AboutPage() {
       <p>
         The application is built with React, Vite, TypeScript, Tailwind CSS, Motion for React,
         TanStack Query, Recharts, and Supabase PostgreSQL with Row Level Security.
+      </p>
+      <p>
+        Nexus was designed and built by{' '}
+        <a
+          href={ownership.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-violet-400 hover:underline"
+        >
+          {ownership.handle}
+        </a>
+        . © {ownership.year}. All rights reserved.
       </p>
     </InfoPageLayout>
   )

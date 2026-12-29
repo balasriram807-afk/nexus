@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -26,6 +27,7 @@ import { SettingsPage } from '@/pages/app/SettingsPage'
 import { HelpPage } from '@/pages/app/HelpPage'
 import { Button } from '@/components/ui/Button'
 import { SupabaseSetupBanner } from '@/components/ui/Feedback'
+import { OwnershipBadge } from '@/components/ui/OwnershipBadge'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -109,69 +111,72 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
 
 export function App() {
   return (
-    <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <ToastProvider>
-            <AuthProvider>
-              <WorkspaceProvider>
-                <BrowserRouter>
-                  <Routes>
-                    {/* Public Routes */}
-                    <Route path="/" element={<LandingPage />} />
-                    <Route path="/about" element={<AboutPage />} />
-                    <Route path="/contact" element={<ContactPage />} />
-                    <Route path="/privacy" element={<PrivacyPage />} />
-                    <Route path="/terms" element={<TermsPage />} />
+    <>
+      <ErrorBoundary>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider>
+            <ToastProvider>
+              <AuthProvider>
+                <WorkspaceProvider>
+                  <BrowserRouter>
+                    <Routes>
+                      {/* Public Routes */}
+                      <Route path="/" element={<LandingPage />} />
+                      <Route path="/about" element={<AboutPage />} />
+                      <Route path="/contact" element={<ContactPage />} />
+                      <Route path="/privacy" element={<PrivacyPage />} />
+                      <Route path="/terms" element={<TermsPage />} />
 
-                    {/* Auth Routes */}
-                    <Route path="/login" element={<LoginPage />} />
-                    <Route path="/register" element={<RegisterPage />} />
-                    <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                    <Route path="/reset-password" element={<ResetPasswordPage />} />
-                    <Route path="/invite/:token" element={<AcceptInvitePage />} />
+                      {/* Auth Routes */}
+                      <Route path="/login" element={<LoginPage />} />
+                      <Route path="/register" element={<RegisterPage />} />
+                      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                      <Route path="/reset-password" element={<ResetPasswordPage />} />
+                      <Route path="/invite/:token" element={<AcceptInvitePage />} />
 
-                    {/* Onboarding */}
-                    <Route
-                      path="/onboarding"
-                      element={
-                        <ProtectedRoute>
-                          <OnboardingPage />
-                        </ProtectedRoute>
-                      }
-                    />
+                      {/* Onboarding */}
+                      <Route
+                        path="/onboarding"
+                        element={
+                          <ProtectedRoute>
+                            <OnboardingPage />
+                          </ProtectedRoute>
+                        }
+                      />
 
-                    {/* Protected Application Routes */}
-                    <Route
-                      path="/app"
-                      element={
-                        <ProtectedRoute>
-                          <AppLayout />
-                        </ProtectedRoute>
-                      }
-                    >
-                      <Route index element={<DashboardPage />} />
-                      <Route path="projects" element={<ProjectsPage />} />
-                      <Route path="projects/:projectId" element={<ProjectDetailPage />} />
-                      <Route path="my-tasks" element={<MyTasksPage />} />
-                      <Route path="teams" element={<TeamsPage />} />
-                      <Route path="pulse" element={<NexusPulsePage />} />
-                      <Route path="calendar" element={<CalendarPage />} />
-                      <Route path="documents" element={<DocumentsPage />} />
-                      <Route path="favorites" element={<ProjectsPage favoritesOnly />} />
-                      <Route path="settings" element={<SettingsPage />} />
-                      <Route path="help" element={<HelpPage />} />
-                    </Route>
+                      {/* Protected Application Routes */}
+                      <Route
+                        path="/app"
+                        element={
+                          <ProtectedRoute>
+                            <AppLayout />
+                          </ProtectedRoute>
+                        }
+                      >
+                        <Route index element={<DashboardPage />} />
+                        <Route path="projects" element={<ProjectsPage />} />
+                        <Route path="projects/:projectId" element={<ProjectDetailPage />} />
+                        <Route path="my-tasks" element={<MyTasksPage />} />
+                        <Route path="teams" element={<TeamsPage />} />
+                        <Route path="pulse" element={<NexusPulsePage />} />
+                        <Route path="calendar" element={<CalendarPage />} />
+                        <Route path="documents" element={<DocumentsPage />} />
+                        <Route path="favorites" element={<ProjectsPage favoritesOnly />} />
+                        <Route path="settings" element={<SettingsPage />} />
+                        <Route path="help" element={<HelpPage />} />
+                      </Route>
 
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                  </Routes>
-                </BrowserRouter>
-              </WorkspaceProvider>
-            </AuthProvider>
-          </ToastProvider>
-        </ThemeProvider>
-      </QueryClientProvider>
-    </ErrorBoundary>
+                      <Route path="*" element={<Navigate to="/" replace />} />
+                    </Routes>
+                  </BrowserRouter>
+                </WorkspaceProvider>
+              </AuthProvider>
+            </ToastProvider>
+          </ThemeProvider>
+        </QueryClientProvider>
+      </ErrorBoundary>
+      <OwnershipBadge />
+    </>
   )
 }
 

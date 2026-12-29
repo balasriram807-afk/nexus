@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { getSupabaseClient } from '@/lib/supabase'
 import { computeProjectHealth, isTaskOverdue } from '@/lib/utils'
 import type {

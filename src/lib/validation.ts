@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { z } from 'zod'
 import { PROJECT_STATUSES, TASK_PRIORITIES, TASK_STATUSES } from '../types/database.ts'
 

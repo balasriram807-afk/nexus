@@ -1,3 +1,4 @@
+// Nexus © 2026 balasriram807-afk. All rights reserved. https://github.com/balasriram807-afk/nexus
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -18,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { NexusLogo } from '@/components/ui/NexusLogo'
+import { ownership } from '@/lib/ownership'
 import { Button } from '@/components/ui/Button'
 import { useTheme } from '@/contexts/ThemeContext'
 import { useAuth } from '@/contexts/AuthContext'
@@ -665,7 +667,18 @@ export function LandingPage() {
         </div>
 
         <div className="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-nx-border pt-6 text-xs text-nx-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} Nexus. All rights reserved.</p>
+          <p>
+            © {ownership.year} Nexus. Designed and built by{' '}
+            <a
+              href={ownership.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-nx-text hover:underline"
+            >
+              {ownership.handle}
+            </a>
+            . All rights reserved.
+          </p>
           <p>Work Connected. Progress Visible.</p>
         </div>
       </footer>
